@@ -14,8 +14,8 @@ header('Content-Type: application/json');
 header('Access-Control-Allow-Origin: *');
 
 // ── CONFIG ─────────────────────────────────────────────
-define('TO_EMAIL',    'shubhamswain1489@gmail.com'); // ← change this
-define('FROM_EMAIL',  'shubhamswain1489@gmail.com');
+define('TO_EMAIL',    'hello@shubhamnatureframes.com'); // ← change this
+define('FROM_EMAIL',  'noreply@shubhamnatureframes.com');
 define('SITE_NAME',   'Shubham Nature Frames');
 
 // ── Only accept POST ────────────────────────────────────

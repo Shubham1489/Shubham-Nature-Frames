@@ -71,27 +71,28 @@ document.addEventListener('DOMContentLoaded', () => {
     startSlideTimer();
   }
 
-  /* ── Gallery data (replace src with your own images later) ── */
-  const galleryData = [
-    { src:'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=900&q=85', cat:'landscape', title:'Mountain Ridge',   location:'Kedarnath, Uttarakhand' },
-    { src:'https://images.unsplash.com/photo-1501854140801-50d01698950b?w=900&q=85', cat:'nature',    title:'Forest Light',    location:'Rajaji National Park' },
-    { src:'https://images.unsplash.com/photo-1519681393784-d120267933ba?w=900&q=85', cat:'landscape', title:'Starfall',        location:'Chopta, Uttarakhand' },
-    { src:'https://images.unsplash.com/photo-1504700610630-ac6aba3536d3?w=900&q=85', cat:'nature',    title:'Morning Mist',    location:'Dehradun Valley' },
-    { src:'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=900&q=85', cat:'landscape', title:'Golden Hour',     location:'Valley of Flowers' },
-    { src:'https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?w=900&q=85', cat:'night',     title:'Night Sky',       location:'Auli, Uttarakhand' },
-    { src:'https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?w=900&q=85', cat:'wildlife',  title:'Quiet Watcher',  location:'Jim Corbett' },
-    { src:'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=900&q=85', cat:'landscape', title:'Peaks Above',     location:'Roopkund Trek' },
-    { src:'https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=900&q=85', cat:'landscape', title:'Open Road',       location:'Uttarakhand Hills' },
-    { src:'https://images.unsplash.com/photo-1478827387698-1527781a4887?w=900&q=85', cat:'nature',    title:'Hidden Trail',    location:'Munsiyari' },
-    { src:'https://images.unsplash.com/photo-1452626212852-811d58933cae?w=900&q=85', cat:'landscape', title:'Valley Mist',     location:'Lansdowne' },
-    { src:'https://images.unsplash.com/photo-1485846234645-a62644f84728?w=900&q=85', cat:'film',      title:'On Set',          location:'Rishikesh' },
-    { src:'https://images.unsplash.com/photo-1506197603052-3cc9c3a201bd?w=900&q=85', cat:'nature',    title:'Coastal Light',   location:'Goa' },
-    { src:'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=900&q=85', cat:'film',      title:'Through the Lens',location:'Dehradun Studio' },
-    { src:'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=900&q=85', cat:'wildlife',  title:'In the Shadows',  location:'Rajaji' },
-    { src:'https://images.unsplash.com/photo-1547583473-8fe43b0e3bf4?w=900&q=85',    cat:'landscape', title:'Water & Sky',     location:'Tehri Lake' },
-    { src:'https://images.unsplash.com/photo-1518173946687-a4c8892bbd9f?w=900&q=85', cat:'nature',    title:'Bloom Season',    location:'Uttarkashi' },
-    { src:'https://images.unsplash.com/photo-1527786356703-4b100091cd2c?w=900&q=85', cat:'wildlife',  title:'Wild Encounter',  location:'Corbett Reserve' },
+  /* ── Gallery data ──────────────────────────────────────────────
+     Photos are loaded from assets/js/gallery-data.js
+     Run drive-extractor.html once to generate that file from your
+     Google Drive folder, then replace/update gallery-data.js.
+     If gallery-data.js is not found, a placeholder set is used.
+     ─────────────────────────────────────────────────────────── */
+  const PLACEHOLDER = [
+    { src:'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=900&q=85', thumb:'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80', cat:'landscape', title:'Mountain Ridge',   location:'Kedarnath, Uttarakhand' },
+    { src:'https://images.unsplash.com/photo-1501854140801-50d01698950b?w=900&q=85', thumb:'https://images.unsplash.com/photo-1501854140801-50d01698950b?w=800&q=80', cat:'nature',    title:'Forest Light',    location:'Rajaji National Park' },
+    { src:'https://images.unsplash.com/photo-1519681393784-d120267933ba?w=900&q=85', thumb:'https://images.unsplash.com/photo-1519681393784-d120267933ba?w=800&q=80', cat:'landscape', title:'Starfall',        location:'Chopta, Uttarakhand' },
+    { src:'https://images.unsplash.com/photo-1504700610630-ac6aba3536d3?w=900&q=85', thumb:'https://images.unsplash.com/photo-1504700610630-ac6aba3536d3?w=800&q=80', cat:'nature',    title:'Morning Mist',    location:'Dehradun Valley' },
+    { src:'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=900&q=85', thumb:'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=800&q=80', cat:'landscape', title:'Golden Hour',     location:'Valley of Flowers' },
+    { src:'https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?w=900&q=85', thumb:'https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?w=800&q=80', cat:'night',     title:'Night Sky',       location:'Auli, Uttarakhand' },
+    { src:'https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?w=900&q=85', thumb:'https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?w=800&q=80', cat:'wildlife',  title:'Quiet Watcher',   location:'Jim Corbett' },
+    { src:'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=900&q=85', thumb:'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800&q=80', cat:'landscape', title:'Peaks Above',     location:'Roopkund Trek' },
+    { src:'https://images.unsplash.com/photo-1452626212852-811d58933cae?w=900&q=85', thumb:'https://images.unsplash.com/photo-1452626212852-811d58933cae?w=800&q=80', cat:'landscape', title:'Valley Mist',     location:'Lansdowne' },
+    { src:'https://images.unsplash.com/photo-1485846234645-a62644f84728?w=900&q=85', thumb:'https://images.unsplash.com/photo-1485846234645-a62644f84728?w=800&q=80', cat:'film',      title:'On Set',          location:'Rishikesh' },
+    { src:'https://images.unsplash.com/photo-1506197603052-3cc9c3a201bd?w=900&q=85', thumb:'https://images.unsplash.com/photo-1506197603052-3cc9c3a201bd?w=800&q=80', cat:'nature',    title:'Coastal Light',   location:'Goa' },
+    { src:'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=900&q=85', thumb:'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=800&q=80', cat:'wildlife',  title:'In the Shadows',  location:'Rajaji' },
   ];
+  /* Use Drive photos if gallery-data.js was loaded, otherwise placeholder */
+  const galleryData = (typeof window !== 'undefined' && window.galleryData) ? window.galleryData : PLACEHOLDER;
 
   let activeFilter = 'all';
   let lbIndex      = 0;
@@ -110,8 +111,10 @@ document.addEventListener('DOMContentLoaded', () => {
       const el = document.createElement('div');
       el.className = 'gal-item';
       el.dataset.cat = item.cat;
+      const gridSrc = item.thumb || item.src;
       el.innerHTML = `
-        <img src="${item.src}" alt="${item.title}" loading="lazy"/>
+        <img src="${gridSrc}" alt="${item.title}" loading="lazy"
+             onerror="this.style.minHeight='180px';this.style.background='#111'"/>
         <div class="gal-item-veil"><div class="gal-zoom-ring">+</div></div>
         <div class="gal-item-label">
           <span>${item.cat}</span>
@@ -156,6 +159,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Expose globals
   window.filterGallery = filterGallery;
+  window.buildGallery  = buildGallery;
 
   document.getElementById('lb-close')?.addEventListener('click', closeLightbox);
   document.getElementById('lb-prev')?.addEventListener('click', () => lbNav(-1));

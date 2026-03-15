@@ -1,4 +1,4 @@
-# Shubham Nature Frames — Photograph Website
+# Shubham Nature Frames — Portfolio Website
 
 A dark, editorial-style photography & videography portfolio.
 
