@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Contact Shubham Nature Frames — prints, collaborations, or just to say hello."/>
+  <title>Contact — Shubham Nature Frames</title>
+  <link rel="icon" type="image/png" href="assets/images/logo.png"/>
+  <link rel="stylesheet" href="assets/css/style.css"/>
+</head>
+<body class="has-frame page-fade">
+
+  <div class="frame-side left"></div>
+  <div class="frame-side right"></div>
+
+  <!-- ── NAV ── -->
+  <nav class="site-nav solid" id="site-nav">
+    <a class="nav-logo" href="index.html">
+      <img src="assets/images/logo.png" alt="SNF Logo"/>
+      <div class="nav-logo-text">
+        <span class="brand">Shubham Nature Frames</span>
+        <span class="sub">Photography &amp; Film</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="blog.html">Journal</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-overlay" id="mobile-overlay">
+    <div class="mobile-overlay-logo"><img src="assets/images/logo.png" alt=""/></div>
+    <a href="index.html">Home</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="about.html">About</a>
+    <a href="blog.html">Journal</a>
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════
+       CONTACT SPLIT LAYOUT
+       ════════════════════════════════════════════════════ -->
+  <main style="padding-top: calc(var(--full-border) + var(--nav-h));">
+    <div class="contact-split">
+
+      <!-- ── LEFT: info ── -->
+      <div class="contact-info">
+        <p class="section-label">Get In Touch</p>
+        <h2>Let's make<br/>something<br/><em>beautiful.</em></h2>
+        <p>Whether it's a print you'd like to order, a collaboration idea, a project proposal, or simply a hello from a fellow lover of wild places — I'd love to hear from you.</p>
+
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="ci-icon">✉</div>
+            <div>
+              <span class="ci-label">Email</span>
+              <!-- Replace with your actual email -->
+              <span class="ci-value">hello@shubhamnatureframes.com</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="ci-icon">◎</div>
+            <div>
+              <span class="ci-label">Based In</span>
+              <span class="ci-value">Dehradun, Uttarakhand, India</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="ci-icon">◷</div>
+            <div>
+              <span class="ci-label">Response Time</span>
+              <span class="ci-value">Usually within 24–48 hours</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-socials">
+          <!-- Replace href values with your actual social URLs -->
+          <a class="soc-btn" href="https://instagram.com/" target="_blank" rel="noopener" title="Instagram">Ig</a>
+          <a class="soc-btn" href="https://youtube.com/"   target="_blank" rel="noopener" title="YouTube">▷</a>
+          <a class="soc-btn" href="https://behance.net/"   target="_blank" rel="noopener" title="Behance">Bē</a>
+          <a class="soc-btn" href="https://500px.com/"     target="_blank" rel="noopener" title="500px">5</a>
+        </div>
+      </div>
+
+      <!-- ── RIGHT: form ── -->
+      <div class="contact-form-wrap">
+        <form id="contact-form" method="POST" action="contact.php" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="first_name">First Name</label>
+              <input type="text" id="first_name" name="first_name" placeholder="Arjun" required/>
+            </div>
+            <div class="form-group">
+              <label for="last_name">Last Name</label>
+              <input type="text" id="last_name" name="last_name" placeholder="Sharma"/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="arjun@example.com" required/>
+          </div>
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <select id="subject" name="subject">
+              <option value="">Select a topic…</option>
+              <option value="print">Print Purchase / Order</option>
+              <option value="collab">Collaboration Proposal</option>
+              <option value="licensing">Photo Licensing</option>
+              <option value="workshop">Workshop / Talk</option>
+              <option value="general">Just Saying Hello</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message"
+              placeholder="Tell me about your project, print idea, or just drop a hello…" required></textarea>
+          </div>
+          <button type="submit" class="btn-solid">
+            Send Message <span>→</span>
+          </button>
+          <div class="form-success" id="form-success">
+            ✓ &nbsp; Thank you! I'll be in touch within 24–48 hours.
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-logo">
+      <img src="assets/images/logo.png" alt="SNF"/>
+      <span class="brand">Shubham Nature Frames</span>
+    </div>
+    <p class="footer-copy">© 2025 Shubham Nature Frames. All rights reserved.</p>
+    <nav class="footer-links">
+      <a href="gallery.html">Gallery</a>
+      <a href="about.html">About</a>
+      <a href="blog.html">Journal</a>
+    </nav>
+  </footer>
+
+  <!-- Lightbox stub -->
+  <div class="lightbox" id="lightbox">
+    <button class="lb-close" id="lb-close">✕</button>
+    <button class="lb-nav lb-prev" id="lb-prev">‹</button>
+    <img class="lb-img" id="lb-img" src="" alt=""/>
+    <button class="lb-nav lb-next" id="lb-next">›</button>
+    <div class="lb-caption">
+      <span id="lb-caption-cat"></span>
+      <p id="lb-caption-title"></p>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

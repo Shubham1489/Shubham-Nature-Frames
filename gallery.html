@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Gallery — Shubham Nature Frames. Landscapes, Wildlife, Night Sky and Documentary photography from Uttarakhand and across India."/>
+  <title>Gallery — Shubham Nature Frames</title>
+  <link rel="icon" type="image/png" href="assets/images/logo.png"/>
+  <link rel="stylesheet" href="assets/css/style.css"/>
+</head>
+<body class="has-frame page-fade">
+
+  <div class="frame-side left"></div>
+  <div class="frame-side right"></div>
+
+  <!-- ── NAV ── -->
+  <nav class="site-nav solid" id="site-nav">
+    <a class="nav-logo" href="index.html">
+      <img src="assets/images/logo.png" alt="SNF Logo"/>
+      <div class="nav-logo-text">
+        <span class="brand">Shubham Nature Frames</span>
+        <span class="sub">Photography &amp; Film</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="blog.html">Journal</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-overlay" id="mobile-overlay">
+    <div class="mobile-overlay-logo"><img src="assets/images/logo.png" alt=""/></div>
+    <a href="index.html">Home</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="about.html">About</a>
+    <a href="blog.html">Journal</a>
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <!-- ── PAGE HEADER ── -->
+  <header class="gallery-page-header">
+    <p class="section-label" style="justify-content:center;">Portfolio</p>
+    <h1 class="section-title">The <em>Gallery</em></h1>
+  </header>
+
+  <!-- ── FILTERS ── -->
+  <div class="gallery-filters">
+    <button class="filter-btn active" onclick="filterGallery('all',this)">All</button>
+    <button class="filter-btn" onclick="filterGallery('landscape',this)">Landscape</button>
+    <button class="filter-btn" onclick="filterGallery('wildlife',this)">Wildlife</button>
+    <button class="filter-btn" onclick="filterGallery('nature',this)">Nature</button>
+    <button class="filter-btn" onclick="filterGallery('night',this)">Night Sky</button>
+    <button class="filter-btn" onclick="filterGallery('film',this)">Film</button>
+  </div>
+
+  <!-- ── MASONRY GRID (populated by JS) ── -->
+  <div class="gallery-masonry" id="gallery-masonry"></div>
+
+  <!-- ── FOOTER ── -->
+  <footer class="site-footer">
+    <div class="footer-logo">
+      <img src="assets/images/logo.png" alt="SNF"/>
+      <span class="brand">Shubham Nature Frames</span>
+    </div>
+    <p class="footer-copy">© 2025 Shubham Nature Frames. All rights reserved.</p>
+    <nav class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </footer>
+
+  <!-- ── LIGHTBOX ── -->
+  <div class="lightbox" id="lightbox">
+    <button class="lb-close" id="lb-close">✕</button>
+    <button class="lb-nav lb-prev" id="lb-prev">‹</button>
+    <img class="lb-img" id="lb-img" src="" alt=""/>
+    <button class="lb-nav lb-next" id="lb-next">›</button>
+    <div class="lb-caption">
+      <span id="lb-caption-cat"></span>
+      <p id="lb-caption-title"></p>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
