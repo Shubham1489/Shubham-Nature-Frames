@@ -19,7 +19,7 @@
   // ── PASTE YOUR APPS SCRIPT WEB APP URL HERE ──────────────
   // After deploying Code.gs, it looks like:
   // https://script.google.com/macros/s/AKfy.../exec
-  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyuXO07zdeWJ0vSQrl19o7R2fEOcnNSV6m5dh9umxsHmeVhN6JE4NHeQOQucmhr3h27/exec';   // ← paste URL here
+  const APPS_SCRIPT_URL = '';   // ← paste URL here
   // ─────────────────────────────────────────────────────────
 
   const CACHE_KEY  = 'snf_gallery_cache';
